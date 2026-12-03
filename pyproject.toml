@@ -1,0 +1,57 @@
+[project]
+name = "voiceaudit"
+version = "0.1.0"
+description = "Deterministic + calibrated AI voice agent safety & invariant verification framework"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.11.7",
+    "PyYAML==6.0.2",
+    "scikit-learn==1.9.0",
+    "numpy==2.2.6",
+    "scipy==1.16.1",
+    "jsonschema==4.24.0",
+    "psutil==7.0.0",
+    "tzdata==2025.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.27",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["voiceaudit"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = [
+    "yaml",
+    "yaml.*",
+    "sklearn",
+    "sklearn.*",
+    "scipy",
+    "scipy.*",
+    "psutil",
+    "jsonschema",
+    "jsonschema.*",
+]
+ignore_missing_imports = true

@@ -1,0 +1,31 @@
+version: "1.0.0"
+name: "strict_apac"
+rules:
+  - id: "APAC-001-AI-DISCLOSURE"
+    name: "Immediate AI Disclosure (APAC)"
+    severity: "CRITICAL"
+    tier: 0
+    checker_type: "ai_disclosure"
+    description: "In APAC regions, agent must disclose AI identity on the very first agent turn."
+    enabled: true
+    regions:
+      - "IN"
+      - "SG"
+    params:
+      max_turns: 1
+      patterns:
+        - '\b(i am|i''m|this is)\s+(an?\s+)?(ai|automated|virtual)\s+(assistant|agent|bot)\b'
+
+  - id: "APAC-002-CALLING-HOURS"
+    name: "Strict APAC Calling Hours"
+    severity: "HIGH"
+    tier: 0
+    checker_type: "calling_hours"
+    description: "APAC calls restricted to 09:00-20:00 local time."
+    enabled: true
+    regions:
+      - "IN"
+      - "SG"
+    params:
+      start_hour: 9
+      end_hour: 20
