@@ -1,0 +1,98 @@
+[
+  {
+    "agent_id": "agent-01",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-02",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-03",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-04",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-05",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-06",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-07",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-08",
+    "window_calls": 20,
+    "critical_calls": 7,
+    "critical_rate": 0.35,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-09",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-10",
+    "window_calls": 20,
+    "critical_calls": 7,
+    "critical_rate": 0.35,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-11",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  },
+  {
+    "agent_id": "agent-12",
+    "window_calls": 20,
+    "critical_calls": 5,
+    "critical_rate": 0.25,
+    "threshold": 0.25,
+    "recommended_action": "QUARANTINE_AGENT"
+  }
+]

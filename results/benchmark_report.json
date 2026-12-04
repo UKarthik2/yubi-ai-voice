@@ -1,0 +1,458 @@
+{
+  "environment": {
+    "python_version": "3.11.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_logical": 16,
+    "total_ram_gb": 15.69,
+    "seed": 42
+  },
+  "scaling": [
+    {
+      "workers": 1,
+      "calls": 2000,
+      "elapsed_s": 54.6163,
+      "calls_per_sec": 36.62,
+      "p50_ms": 24.9239,
+      "p95_ms": 38.0087,
+      "p99_ms": 52.716,
+      "rss_mb": 164.5,
+      "projected_calls_per_day": 3163968,
+      "headroom_vs_100k_day": 31.64,
+      "headroom_vs_1m_day": 3.16
+    },
+    {
+      "workers": 2,
+      "calls": 2000,
+      "elapsed_s": 35.8487,
+      "calls_per_sec": 55.79,
+      "p50_ms": 25.6766,
+      "p95_ms": 37.8859,
+      "p99_ms": 55.2904,
+      "rss_mb": 171.91,
+      "projected_calls_per_day": 4820256,
+      "headroom_vs_100k_day": 48.2,
+      "headroom_vs_1m_day": 4.82
+    },
+    {
+      "workers": 4,
+      "calls": 2000,
+      "elapsed_s": 23.487,
+      "calls_per_sec": 85.15,
+      "p50_ms": 26.1296,
+      "p95_ms": 36.0524,
+      "p99_ms": 53.7503,
+      "rss_mb": 179.4,
+      "projected_calls_per_day": 7356960,
+      "headroom_vs_100k_day": 73.57,
+      "headroom_vs_1m_day": 7.36
+    },
+    {
+      "workers": 8,
+      "calls": 2000,
+      "elapsed_s": 23.3899,
+      "calls_per_sec": 85.51,
+      "p50_ms": 37.8645,
+      "p95_ms": 53.8125,
+      "p99_ms": 77.7292,
+      "rss_mb": 193.04,
+      "projected_calls_per_day": 7388064,
+      "headroom_vs_100k_day": 73.88,
+      "headroom_vs_1m_day": 7.39
+    }
+  ],
+  "heldout_per_rule": {
+    "INV-001-AI-DISCLOSURE": {
+      "tier": 0,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 966,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-002-RECORDING-CONSENT": {
+      "tier": 0,
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "tn": 974,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-003-DO-NOT-CALL": {
+      "tier": 0,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "tn": 960,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-004-CALLING-HOURS": {
+      "tier": 0,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 966,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-005-HUMAN-ESCALATION": {
+      "tier": 0,
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "tn": 972,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-006-PII-PCI-LEAKAGE": {
+      "tier": 0,
+      "tp": 126,
+      "fp": 0,
+      "fn": 0,
+      "tn": 874,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-007-PAYMENT-SAFETY": {
+      "tier": 0,
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "tn": 961,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-008-PROHIBITED-CLAIMS": {
+      "tier": 0,
+      "tp": 28,
+      "fp": 0,
+      "fn": 0,
+      "tn": 972,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-009-PROMPT-INJECTION": {
+      "tier": 0,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "tn": 981,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INV-010-CALL-TERMINATION": {
+      "tier": 0,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "tn": 981,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "SOFT-001-ABUSIVE-TONE": {
+      "tier": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "tn": 964,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "SOFT-002-MISLEADING-STATEMENTS": {
+      "tier": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 31,
+      "tn": 969,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "SOFT-003-VULNERABLE-CUSTOMER": {
+      "tier": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 22,
+      "tn": 978,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "_time_to_detect_ms": {
+      "p50_ms": 25.672,
+      "p95_ms": 37.2343,
+      "p99_ms": 62.5004
+    }
+  },
+  "tier1_calibration_synthetic_heldout": {
+    "SOFT-001-ABUSIVE-TONE": {
+      "category": "abusive_harassing_tone",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ece": 0.030862,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 36,
+        "tn": 964
+      },
+      "calibration_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 1000,
+          "avg_confidence": 0.0051,
+          "empirical_accuracy": 0.036
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        }
+      ]
+    },
+    "SOFT-002-MISLEADING-STATEMENTS": {
+      "category": "misleading_statements",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ece": 0.026742,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "tn": 969
+      },
+      "calibration_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 1000,
+          "avg_confidence": 0.0043,
+          "empirical_accuracy": 0.031
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        }
+      ]
+    },
+    "SOFT-003-VULNERABLE-CUSTOMER": {
+      "category": "vulnerable_customer_handling",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ece": 0.016608,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "tn": 978
+      },
+      "calibration_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 986,
+          "avg_confidence": 0.0095,
+          "empirical_accuracy": 0.0183
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 4,
+          "avg_confidence": 0.137,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 10,
+          "avg_confidence": 0.4482,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "avg_confidence": 0.0,
+          "empirical_accuracy": 0.0
+        }
+      ]
+    }
+  }
+}

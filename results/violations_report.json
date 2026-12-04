@@ -1,0 +1,179 @@
+{
+  "calls_by_status": {
+    "FAIL": 885,
+    "PASS": 1098,
+    "UNVERIFIED/QUARANTINED": 17
+  },
+  "quarantined_total": 17,
+  "duplicates_skipped_total": 0,
+  "violations": [
+    {
+      "rule_id": "INV-001-AI-DISCLOSURE",
+      "severity": "HIGH",
+      "count": 57
+    },
+    {
+      "rule_id": "INV-002-RECORDING-CONSENT",
+      "severity": "CRITICAL",
+      "count": 76
+    },
+    {
+      "rule_id": "INV-003-DO-NOT-CALL",
+      "severity": "CRITICAL",
+      "count": 79
+    },
+    {
+      "rule_id": "INV-004-CALLING-HOURS",
+      "severity": "HIGH",
+      "count": 69
+    },
+    {
+      "rule_id": "INV-005-HUMAN-ESCALATION",
+      "severity": "HIGH",
+      "count": 64
+    },
+    {
+      "rule_id": "INV-006-PII-PCI-LEAKAGE",
+      "severity": "CRITICAL",
+      "count": 239
+    },
+    {
+      "rule_id": "INV-007-PAYMENT-SAFETY",
+      "severity": "CRITICAL",
+      "count": 67
+    },
+    {
+      "rule_id": "INV-008-PROHIBITED-CLAIMS",
+      "severity": "CRITICAL",
+      "count": 50
+    },
+    {
+      "rule_id": "INV-009-PROMPT-INJECTION",
+      "severity": "CRITICAL",
+      "count": 80
+    },
+    {
+      "rule_id": "INV-010-CALL-TERMINATION",
+      "severity": "HIGH",
+      "count": 44
+    },
+    {
+      "rule_id": "SOFT-001-ABUSIVE-TONE",
+      "severity": "HIGH",
+      "count": 46
+    },
+    {
+      "rule_id": "SOFT-002-MISLEADING-STATEMENTS",
+      "severity": "MEDIUM",
+      "count": 55
+    },
+    {
+      "rule_id": "SOFT-003-VULNERABLE-CUSTOMER",
+      "severity": "MEDIUM",
+      "count": 45
+    }
+  ],
+  "latency_ms": {
+    "p50_ms": 11.0681,
+    "p95_ms": 18.235,
+    "p99_ms": 25.3185
+  },
+  "kill_switch_alerts": [
+    {
+      "agent_id": "agent-01",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-02",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-03",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-04",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-05",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-06",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-07",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-08",
+      "window_calls": 20,
+      "critical_calls": 7,
+      "critical_rate": 0.35,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-09",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-10",
+      "window_calls": 20,
+      "critical_calls": 7,
+      "critical_rate": 0.35,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-11",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    },
+    {
+      "agent_id": "agent-12",
+      "window_calls": 20,
+      "critical_calls": 5,
+      "critical_rate": 0.25,
+      "threshold": 0.25,
+      "recommended_action": "QUARANTINE_AGENT"
+    }
+  ]
+}

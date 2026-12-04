@@ -1,0 +1,45 @@
+# HELP voiceaudit_calls_audited_total Total calls audited by verdict status.
+# TYPE voiceaudit_calls_audited_total counter
+voiceaudit_calls_audited_total{status="FAIL"} 885
+voiceaudit_calls_audited_total{status="PASS"} 1098
+voiceaudit_calls_audited_total{status="UNVERIFIED/QUARANTINED"} 17
+# HELP voiceaudit_violations_total Total policy violations detected.
+# TYPE voiceaudit_violations_total counter
+voiceaudit_violations_total{rule_id="INV-001-AI-DISCLOSURE",severity="HIGH"} 57
+voiceaudit_violations_total{rule_id="INV-002-RECORDING-CONSENT",severity="CRITICAL"} 76
+voiceaudit_violations_total{rule_id="INV-003-DO-NOT-CALL",severity="CRITICAL"} 79
+voiceaudit_violations_total{rule_id="INV-004-CALLING-HOURS",severity="HIGH"} 69
+voiceaudit_violations_total{rule_id="INV-005-HUMAN-ESCALATION",severity="HIGH"} 64
+voiceaudit_violations_total{rule_id="INV-006-PII-PCI-LEAKAGE",severity="CRITICAL"} 239
+voiceaudit_violations_total{rule_id="INV-007-PAYMENT-SAFETY",severity="CRITICAL"} 67
+voiceaudit_violations_total{rule_id="INV-008-PROHIBITED-CLAIMS",severity="CRITICAL"} 50
+voiceaudit_violations_total{rule_id="INV-009-PROMPT-INJECTION",severity="CRITICAL"} 80
+voiceaudit_violations_total{rule_id="INV-010-CALL-TERMINATION",severity="HIGH"} 44
+voiceaudit_violations_total{rule_id="SOFT-001-ABUSIVE-TONE",severity="HIGH"} 46
+voiceaudit_violations_total{rule_id="SOFT-002-MISLEADING-STATEMENTS",severity="MEDIUM"} 55
+voiceaudit_violations_total{rule_id="SOFT-003-VULNERABLE-CUSTOMER",severity="MEDIUM"} 45
+# HELP voiceaudit_quarantined_total Fail-closed quarantined calls.
+# TYPE voiceaudit_quarantined_total counter
+voiceaudit_quarantined_total 17
+# HELP voiceaudit_duplicates_skipped_total Duplicate call_id skips.
+# TYPE voiceaudit_duplicates_skipped_total counter
+voiceaudit_duplicates_skipped_total 0
+# HELP voiceaudit_audit_latency_milliseconds Per-call audit latency quantiles.
+# TYPE voiceaudit_audit_latency_milliseconds summary
+voiceaudit_audit_latency_milliseconds{quantile="0.5"} 11.0681
+voiceaudit_audit_latency_milliseconds{quantile="0.95"} 18.235
+voiceaudit_audit_latency_milliseconds{quantile="0.99"} 25.3185
+# HELP voiceaudit_agent_quarantine_recommended Agents exceeding critical threshold.
+# TYPE voiceaudit_agent_quarantine_recommended gauge
+voiceaudit_agent_quarantine_recommended{agent_id="agent-01"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-02"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-03"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-04"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-05"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-06"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-07"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-08"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-09"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-10"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-11"} 1
+voiceaudit_agent_quarantine_recommended{agent_id="agent-12"} 1
