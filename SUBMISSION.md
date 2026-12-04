@@ -1,8 +1,8 @@
 # VoiceAudit: AI Voice Agent Safety & Invariant Verification
 
 - **Problem**: AI Voice Agent Safety & Invariant Verification
-- **Name**: `[Your Name]`
-- **Institution / Roll**: `[Institution / Roll No.]`
+- **Name**: `[Karthik U]`
+- **Institution / Roll**: `[Madras Institute of Technology / 2023503062]`
 - **Repo URL**: `[Repo URL]`
 - **Commit Tag**: `v1.0.0` (see final tagged commit SHA)
 
