@@ -5,7 +5,7 @@ Name: Karthik U
 Institution / Roll: Madras Institute of Technology, Anna University / 2023503062
 Repository URL: https://github.com/UKarthik2/yubi-ai-voice
 Commit Tag: v1.0.0
-Commit SHA: 23cbc982bf56ca700f6515372f045cbd91654877
+Commit SHA: 7a4a0658fff2ba84bd69e0c596e6e6751883a9dc
 
 1. Problem Definition
 Autonomous voice agents executing outbound/inbound calls (payments, collections, support) risk severe regulatory and safety breaches: skipping AI disclosure, recording without two-party consent, calling Do-Not-Call (DNC) numbers, violating local calling hours, ignoring human-escalation or hang-up requests, leaking PII/PCI (PANs, SSNs, Aadhaar, OTPs), double-charging or misquoting payments, making prohibited threats, and succumbing to callee prompt injections.
