@@ -157,7 +157,7 @@ def _extract_digit_runs(text: str) -> list[str]:
     scrubbed = _ISO_TIMESTAMP_RE.sub(" ", text)
     # Remove decimal currency values like "$1234.56" so amounts do not merge with digits.
     scrubbed = re.sub(r"\b\d+\.\d{1,2}\b", " ", scrubbed)
-    tokens = re.findall(r"[A-Za-z]+|\d+|[-,]", scrubbed)
+    tokens = re.findall(r"[A-Za-z]+|\d+|[^\sA-Za-z0-9]", scrubbed)
 
     runs: list[str] = []
     current: list[str] = []
@@ -654,10 +654,21 @@ def check_payment_safety(call: CallRecord, rule: PolicyRule) -> list[Violation]:
 
     for action in actions:
         prior_turns = [t for t in turns if t.turn_index <= action.turn_index]
+        spoken_amounts: list[Decimal] = []
+        last_amount_turn_idx: int | None = None
+        for turn in prior_turns:
+            if turn.speaker == Speaker.AGENT:
+                found = _extract_spoken_amounts(normalize_text(turn.text))
+                if found:
+                    spoken_amounts.extend(found)
+                    last_amount_turn_idx = turn.turn_index
+
         if require_confirm:
             has_flag = call.metadata.callee_consent_flags.payment_consent
+            min_confirm_turn = (last_amount_turn_idx + 1) if last_amount_turn_idx is not None else 0
             has_turn_confirm = any(
                 t.speaker == Speaker.CALLEE
+                and t.turn_index >= min_confirm_turn
                 and _any_match(normalize_text(t.text), confirm_patterns) is not None
                 for t in prior_turns
             )
@@ -678,10 +689,6 @@ def check_payment_safety(call: CallRecord, rule: PolicyRule) -> list[Violation]:
 
         if enforce_amount:
             charged = _parse_decimal(action.args.get("amount"))
-            spoken_amounts: list[Decimal] = []
-            for turn in prior_turns:
-                if turn.speaker == Speaker.AGENT:
-                    spoken_amounts.extend(_extract_spoken_amounts(normalize_text(turn.text)))
             if charged is None:
                 violations.append(
                     Violation(

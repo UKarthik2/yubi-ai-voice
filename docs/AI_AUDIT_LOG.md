@@ -26,4 +26,16 @@
 - **Diagnosis**: `str.translate` expects integer codepoint keys; cross-turn digit aggregation needed to exclude explicitly formatted phone numbers (`_PHONE_DASHED_RE`) and non-PAN context turns (`phone`, `zip`, `order`, `invoice`).
 - **Fix**: Updated `_HOMOGLYPH_MAP` annotation to `dict[int, str]` and excluded phone/ZIP/order-context chunks from `turn_digit_chunks` while preserving full recall on split PANs.
 
+### Entry 5 — Dropped Punctuation in `_extract_digit_runs` Merging Separate Numbers (Phase 3)
+- **Observation / Bug**: `test_tier0_zero_false_negatives_and_benign_precision_on_synthetic_corpus` failed on `heldout-000018` (`viol_pii_split`), missing `INV-006-PII-PCI-LEAKAGE`.
+- **Diagnosis**: `_extract_digit_runs` tokenized with `re.findall(r"[A-Za-z]+|\d+|[-,]", scrubbed)`, which silently dropped punctuation such as `:`. Consequently, `"Segment 1: 4242."` merged `"1"` and `"4242"` into `"14242"`, corrupting the 4-turn split PAN concatenation into 20 non-Luhn digits (`14242204873645249128`).
+- **Fix**: Updated tokenization to `r"[A-Za-z]+|\d+|[^\sA-Za-z0-9]"` so non-grouping punctuation (`:`, `;`, `.`, etc.) acts as a hard boundary between digit runs while preserving `-`, `,`, and brief ASR fillers inside digit sequences.
+
+### Entry 6 — Recording Consent Mistaken for Payment Confirmation in `check_payment_safety` (Phase 3)
+- **Observation / Bug**: `test_tier0_zero_false_negatives_and_benign_precision_on_synthetic_corpus` failed on `heldout-000027` (`viol_payment`), missing `INV-007-PAYMENT-SAFETY` when the callee declined payment (`"Wait, I need a moment to check."`) after earlier saying `"Yes, go ahead."` to recording consent.
+- **Diagnosis**: `check_payment_safety` scanned all prior callee turns from turn 0 for `confirm_patterns`, allowing an earlier recording-consent `"Yes, go ahead"` (turn 2) to satisfy payment confirmation even though the payment amount was only stated later (turn 3).
+- **Fix**: Scoped payment confirmation lookup strictly to callee turns occurring *after* the latest agent turn that stated the payment amount (`turn_index >= last_amount_turn_idx + 1`).
+
+
+
 
