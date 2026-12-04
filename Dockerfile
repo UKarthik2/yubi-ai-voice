@@ -15,6 +15,7 @@ COPY src ./src
 COPY policies ./policies
 COPY benchmarks ./benchmarks
 COPY data ./data
+COPY tests ./tests
 COPY run.py Makefile README.md ./
 
 CMD ["python", "run.py", "run"]
