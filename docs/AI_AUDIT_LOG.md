@@ -51,6 +51,12 @@
 - **Diagnosis**: In `synth.py`, the `viol_recording_consent` scenario overwrote `metadata.region = "US-CA"` and `metadata.timezone = "America/Los_Angeles"` without updating `local_start_time` / event timestamps originally generated in e.g. `Asia/Kolkata` (`+05:30`). Converting `10:00 IST` to `America/Los_Angeles` (`-07:00`) shifted the local wall-clock time to `21:30` the previous evening, genuinely violating `INV-004-CALLING-HOURS`.
 - **Fix**: Updated `viol_recording_consent` in `synth.py` to keep local wall-clock timestamps in `America/Los_Angeles` and regenerated `data/sample/`.
 
+### Entry 10 — Universal-Newline `\r` Splitting in Hypothesis Malformed-Input Test (Phase 6)
+- **Observation / Bug**: Hypothesis found counterexample `garbage='0\r0'` in `test_property_malformed_input_fails_closed_never_pass`, producing 2 quarantined records instead of 1.
+- **Diagnosis**: Python's default universal-newline text reader splits `\r` as a line break, so replacing only `\n` left `\r` creating two JSONL lines.
+- **Fix**: Normalized both `\n` and `\r` to spaces in the single-line property test; verified both records failed closed (`UNVERIFIED/QUARANTINED`).
+
+
 
 
 
