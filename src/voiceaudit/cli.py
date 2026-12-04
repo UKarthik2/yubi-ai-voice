@@ -6,6 +6,7 @@ import argparse
 from pathlib import Path
 
 from voiceaudit.auditlog import verify_log
+from voiceaudit.bench import run_benchmark_suite
 from voiceaudit.detectors import Tier1DetectorBundle, evaluate_tier1_on_dataset
 from voiceaudit.pipeline import AuditPipeline
 from voiceaudit.policy import load_policies
@@ -139,6 +140,26 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0 if verify.valid else 1
 
 
+def _cmd_bench(args: argparse.Namespace) -> int:
+    report = run_benchmark_suite(repo_root=REPO_ROOT, results_dir=args.out_dir, seed=args.seed)
+    env = report["environment"]
+    print(
+        f"[env] python={env['python_version']} cpus={env['cpu_count_logical']} "
+        f"ram_gb={env['total_ram_gb']} seed={env['seed']}"
+    )
+    for row in report["scaling"]:
+        print(
+            f"[bench] workers={row['workers']} throughput={row['calls_per_sec']} calls/s "
+            f"p50={row['p50_ms']}ms p95={row['p95_ms']}ms p99={row['p99_ms']}ms "
+            f"rss={row['rss_mb']}MB 100k/day={row['headroom_vs_100k_day']}x "
+            f"1M/day={row['headroom_vs_1m_day']}x"
+        )
+    ttd = report["heldout_per_rule"].get("_time_to_detect_ms", {})
+    if ttd:
+        print(f"[time-to-detect] p50={ttd['p50_ms']}ms p95={ttd['p95_ms']}ms p99={ttd['p99_ms']}ms")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for voiceaudit subcommands."""
     parser = argparse.ArgumentParser(prog="voiceaudit", description="Voice agent safety auditor")
@@ -183,7 +204,12 @@ def main(argv: list[str] | None = None) -> int:
     run_p.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results")
     run_p.add_argument("--workers", type=int, default=2)
 
-    sub.add_parser("bench", help="Run benchmark suite (enabled in Phase 6)")
+    bench_p = sub.add_parser(
+        "bench",
+        help="Run throughput, latency, memory, and held-out benchmarks",
+    )
+    bench_p.add_argument("--out-dir", type=Path, default=REPO_ROOT / "results")
+    bench_p.add_argument("--seed", type=int, default=42)
 
     ns = parser.parse_args(argv)
     if ns.command == "verify-log":
@@ -198,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_watch(ns)
     if ns.command == "run":
         return _cmd_run(ns)
+    if ns.command == "bench":
+        return _cmd_bench(ns)
 
     print(f"Subcommand {ns.command!r} will be enabled in Phase 6.")
     return 2

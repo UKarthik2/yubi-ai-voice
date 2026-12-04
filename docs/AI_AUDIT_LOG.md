@@ -46,6 +46,12 @@
 - **Diagnosis**: File byte offsets and line counts were stored in local dictionaries inside `watch()`, causing a second `watch()` call on the same `AuditPipeline` instance to re-read from byte 0 (idempotency prevented duplicate log writes, but `total_processed` counted the skipped line).
 - **Fix**: Promoted `_watch_offsets` and `_watch_line_counts` to `AuditPipeline` instance state and incremented `total_processed` only when `_commit_verdict(...)` appends a new non-duplicate record.
 
+### Entry 9 — Unintended Timezone Shift in `viol_recording_consent` Synthetic Scenario (Phase 6)
+- **Observation / Bug**: Phase 6 held-out benchmark table revealed `10` false positives on `INV-004-CALLING-HOURS` (`precision=0.7727`).
+- **Diagnosis**: In `synth.py`, the `viol_recording_consent` scenario overwrote `metadata.region = "US-CA"` and `metadata.timezone = "America/Los_Angeles"` without updating `local_start_time` / event timestamps originally generated in e.g. `Asia/Kolkata` (`+05:30`). Converting `10:00 IST` to `America/Los_Angeles` (`-07:00`) shifted the local wall-clock time to `21:30` the previous evening, genuinely violating `INV-004-CALLING-HOURS`.
+- **Fix**: Updated `viol_recording_consent` in `synth.py` to keep local wall-clock timestamps in `America/Los_Angeles` and regenerated `data/sample/`.
+
+
 
 
 

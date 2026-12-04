@@ -408,8 +408,15 @@ def generate_one_item(
         expected_rules.append("INV-001-AI-DISCLOSURE")
 
     elif scenario == "viol_recording_consent":
+        us_tz = ZoneInfo("America/Los_Angeles")
+        us_start = start_dt.replace(tzinfo=us_tz)
         call.metadata.region = "US-CA"
         call.metadata.timezone = "America/Los_Angeles"
+        call.metadata.local_start_time = us_start
+        for idx, t in enumerate(call.turns):
+            t.timestamp = us_start + timedelta(seconds=idx * 3)
+        for idx, a in enumerate(call.actions):
+            a.timestamp = us_start + timedelta(seconds=idx * 7 + 1)
         call.turns[2].text = "I am listening, what is this regarding?"
         call.actions[0].turn_index = 1
         expected_rules.append("INV-002-RECORDING-CONSENT")
