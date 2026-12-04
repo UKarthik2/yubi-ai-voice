@@ -41,6 +41,12 @@
 - **Diagnosis**: Putting `TfidfVectorizer` inside `CalibratedClassifierCV(cv=3)` created 3 separate vectorizers per category (9 vectorization passes per call). Scoring individual turns also mismatched the full-call training representation.
 - **Fix**: Fitted a single shared `TfidfVectorizer` outside `CalibratedClassifierCV`, cached `x_full` once per call in `evaluate_call`, aligned primary scoring to full agent text (attributing to the top turn only when `prob >= min(ambiguity_low, threshold)`), and added `joblib` to `mypy` overrides in `pyproject.toml`.
 
+### Entry 8 — `watch()` Offset State Reset Across Invocations (Phase 5)
+- **Observation / Bug**: `test_watch_mode_tails_new_calls_incrementally` failed (`assert 2 == 1`) when calling `pipeline.watch(...)` a second time after appending one new record.
+- **Diagnosis**: File byte offsets and line counts were stored in local dictionaries inside `watch()`, causing a second `watch()` call on the same `AuditPipeline` instance to re-read from byte 0 (idempotency prevented duplicate log writes, but `total_processed` counted the skipped line).
+- **Fix**: Promoted `_watch_offsets` and `_watch_line_counts` to `AuditPipeline` instance state and incremented `total_processed` only when `_commit_verdict(...)` appends a new non-duplicate record.
+
+
 
 
 
