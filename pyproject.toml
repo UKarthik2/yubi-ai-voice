@@ -50,6 +50,8 @@ module = [
     "sklearn.*",
     "scipy",
     "scipy.*",
+    "joblib",
+    "joblib.*",
     "psutil",
     "jsonschema",
     "jsonschema.*",

@@ -36,6 +36,12 @@
 - **Diagnosis**: `check_payment_safety` scanned all prior callee turns from turn 0 for `confirm_patterns`, allowing an earlier recording-consent `"Yes, go ahead"` (turn 2) to satisfy payment confirmation even though the payment amount was only stated later (turn 3).
 - **Fix**: Scoped payment confirmation lookup strictly to callee turns occurring *after* the latest agent turn that stated the payment amount (`turn_index >= last_amount_turn_idx + 1`).
 
+### Entry 7 — Tier-1 Inference Latency Bottleneck & `joblib` Stubs (Phase 4)
+- **Observation**: Evaluating 1,000 held-out calls initially took `43.41s` (~23 calls/s) and `mypy` failed on `import joblib` (`import-untyped`). Additionally, training ran on full concatenated call text while inference scored individual turns separately (distribution mismatch).
+- **Diagnosis**: Putting `TfidfVectorizer` inside `CalibratedClassifierCV(cv=3)` created 3 separate vectorizers per category (9 vectorization passes per call). Scoring individual turns also mismatched the full-call training representation.
+- **Fix**: Fitted a single shared `TfidfVectorizer` outside `CalibratedClassifierCV`, cached `x_full` once per call in `evaluate_call`, aligned primary scoring to full agent text (attributing to the top turn only when `prob >= min(ambiguity_low, threshold)`), and added `joblib` to `mypy` overrides in `pyproject.toml`.
+
+
 
 
 
